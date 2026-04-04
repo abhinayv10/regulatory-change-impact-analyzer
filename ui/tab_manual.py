@@ -2,6 +2,7 @@ import streamlit as st
 import tempfile
 import os
 import json
+import re
 from ingestion.parser import parse_pdf
 from analysis.segmenter import segment_text
 from analysis.aligner import align_clauses
@@ -70,6 +71,22 @@ def render_tab_manual():
             deltas = [a.readability_delta for a in alignments if a.status in ["MODIFIED", "ADDED"]]
             avg_read = sum(deltas) / len(deltas) if deltas else 0.0
 
+            # Calculate effective date
+            effective_date = None
+            doc_text = " ".join([c.text for c in clauses_new])[:800]
+            if re.search(r'instructions issued as on|consolidates all instructions|updated as on', doc_text[:500], re.IGNORECASE):
+                rd_match = re.search(r'(?:April|May|June|July|August|September|October|November|December|January|February|March)\s+\d{1,2},?\s+\d{4}', doc_text, re.IGNORECASE)
+                if rd_match:
+                    effective_date = f"{rd_match.group(0).strip()} (date of circular \u2014 consolidation effective immediately)"
+
+            if not effective_date:
+                all_dlines = []
+                for a in alignments:
+                    all_dlines.extend(a.deadlines)
+                if all_dlines:
+                    earliest = min(all_dlines, key=lambda d: str(d.parsed_date) if d.parsed_date else "9999-12-31")
+                    effective_date = earliest.raw_text
+
             analytics = DocumentAnalytics(
                 source="Regulator",
                 circular_number=doc_new.circular_number or "UNKNOWN",
@@ -89,8 +106,20 @@ def render_tab_manual():
                 all_industry_tags=list(all_tags),
                 high_sig_numeric_count=sig_numeric,
                 risk_signals=sorted(all_signals, key=lambda x: x.severity, reverse=True),
-                top_clauses=alignments[:5]
+                top_clauses=sorted(alignments, key=lambda x: x.severity_score, reverse=True)[:10],
+                numeric_changes=[],
+                earliest_deadline=effective_date
             )
+            
+            # Post-hydrate numeric changes and required actions
+            all_num_changes = []
+            for a in alignments:
+                all_num_changes.extend(a.numeric_changes)
+            analytics.numeric_changes = all_num_changes
+            analytics.high_sig_numeric_count = sum(1 for nc in all_num_changes if nc.significance)
+            
+            from llm.fallback import generate_required_actions
+            analytics.required_actions = generate_required_actions(analytics)
             
         with st.spinner("Executing Layer 6: Synthesis..."):
             if "Fallback" in llm_choice:

@@ -77,6 +77,8 @@ class DocumentAnalytics:
     total_clauses: int = 0
     modified_count: int = 0
     top_clauses: List[ClauseAlignment] = field(default_factory=list)
+    numeric_changes: List[NumericChange] = field(default_factory=list)
+    required_actions: List[str] = field(default_factory=list)
     all_industry_tags: List[str] = field(default_factory=list)
     earliest_deadline: Optional[str] = None
     avg_readability_delta: float = 0.0

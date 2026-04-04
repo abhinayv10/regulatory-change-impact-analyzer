@@ -23,6 +23,8 @@ CRITICAL INSTRUCTIONS:
 - Example Bad output: 'The circular number changed from 07 to 17.'
 - Example Good output: 'The provisioning requirement for standard assets increased from 0.25% to 0.40%.'
 - ONLY produce outputs like the Good example.
+- SUMMARY RULE: Begin the summary with the single most important factual change: state what the regulatory requirement is, what it changed from, and what it changed to. Do not begin with phrases like 'The circular introduces changes to' or 'This update focuses on'. Begin with the subject, the old value, and the new value.
+- REQUIRED FORMAT EXAMPLE: "RBI has raised the provisioning requirement on standard NBFC assets from 0.25% to 0.40%, effective April 24, 2024. This affects all Scheduled Commercial Banks financing NBFCs and requires upward revision of provisioning models and capital adequacy calculations."
 
 You MUST output your response strictly as a valid JSON matching the following schema.
 Do NOT include preamble, markdown fences, or extra text.

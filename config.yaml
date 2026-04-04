@@ -1,0 +1,43 @@
+llm:
+  provider: ollama
+  model: mistral
+  temperature: 0.1
+  max_tokens: 1000
+
+monitor:
+  enabled: true
+  poll_interval_hours: 6
+  sources:
+    - RBI
+    - SEBI
+  keyword_filters:
+    - capital adequacy
+    - KYC
+    - AML
+    - margin
+    - reporting
+  demo_mode: false
+
+fuzzy_matching:
+  threshold: 72
+
+scoring:
+  numeric_weight: 0.40
+  deadline_weight: 0.25
+  industry_weight: 0.20
+  change_ratio_weight: 0.15
+
+tfidf:
+  topic_similarity_threshold: 0.35
+  high_signal_terms:
+    - penalty
+    - cancellation
+    - immediate effect
+    - compulsory
+    - prohibited
+    - revoked
+    - shall
+    - not permitted
+
+ui:
+  max_clauses_displayed: 50

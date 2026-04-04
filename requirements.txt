@@ -1,0 +1,16 @@
+streamlit
+pdfplumber
+rapidfuzz
+textstat
+scikit-learn
+networkx
+beautifulsoup4
+apscheduler
+ollama
+openai
+anthropic
+pydantic
+reportlab
+pyvis
+pyyaml
+ftfy

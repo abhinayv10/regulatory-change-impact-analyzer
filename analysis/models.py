@@ -59,6 +59,7 @@ class ClauseAlignment:
     complexity_increase: bool = False
     severity_score: float = 0.0
     tfidf_importance: float = 0.0
+    diff_tokens: List[str] = field(default_factory=list)
 
 @dataclass
 class DocumentAnalytics:
@@ -73,9 +74,12 @@ class DocumentAnalytics:
     count_modified: int
     count_unchanged: int
     overall_change_ratio: float
+    total_clauses: int = 0
+    modified_count: int = 0
     top_clauses: List[ClauseAlignment] = field(default_factory=list)
     all_industry_tags: List[str] = field(default_factory=list)
     earliest_deadline: Optional[str] = None
+    avg_readability_delta: float = 0.0
     average_readability_delta: float = 0.0
     high_sig_numeric_count: int = 0
     signal_counts: dict = field(default_factory=dict)

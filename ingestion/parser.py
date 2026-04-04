@@ -58,9 +58,33 @@ def parse_pdf(file_path: str) -> ParsedDocument:
     
     joined_text = ftfy.fix_text(joined_text)
     
-    title = ftfy.fix_text(extract_title(joined_text))
-    release_date = extract_release_date(joined_text)
+    raw_title = extract_title(joined_text)
+    title = ftfy.fix_text(raw_title).strip()
+    
+    latin_chars = sum(1 for c in title if c.isascii() and c.isalpha())
+    if len(title) > 0 and latin_chars / len(title) < 0.5:
+        title = None
+        
     circular_number = extract_circular_number(joined_text)
+    
+    if not title:
+        lower_txt = joined_text.lower()
+        lines = joined_text.split('\n')
+        for line in lines[:10]:
+            if re.search(r'master circular.*|master direction.*', line, re.IGNORECASE):
+                title = line.strip()
+                break
+        if not title:
+            for line in lines[:10]:
+                if "bank finance" in line.lower() or "subject matter" in line.lower():
+                    title = line.strip()
+                    break
+        if not title and circular_number:
+            title = f"RBI Circular {circular_number}"
+        if not title:
+            title = "Regulatory Document"
+            
+    release_date = extract_release_date(joined_text)
     
     return ParsedDocument(
         title=title,

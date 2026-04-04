@@ -46,7 +46,7 @@ def render_tab_manual():
             
         with st.spinner("Executing Layer 3: Analytical Diffing, NLP & Scoring..."):
             for a in alignments:
-                process_alignment(a)
+                process_alignment(a, doc_new.release_date)
                 fingerprint_alignment(a)
                 evaluate_readability(a)
                 
@@ -63,8 +63,15 @@ def render_tab_manual():
                 all_tags.update(a.industry_tags)
                 sig_numeric += sum(1 for nc in a.numeric_changes if nc.significance)
                 
+            mod_count = sum(1 for a in alignments if a.status in ["MODIFIED", "ADDED", "DELETED"])
+            total_count = len(alignments)
+            overall_ratio = mod_count / total_count if total_count > 0 else 0.0
+            
+            deltas = [a.readability_delta for a in alignments if a.status in ["MODIFIED", "ADDED"]]
+            avg_read = sum(deltas) / len(deltas) if deltas else 0.0
+
             analytics = DocumentAnalytics(
-                source="MANUAL UPLOAD",
+                source="Regulator",
                 circular_number=doc_new.circular_number or "UNKNOWN",
                 title=doc_new.title,
                 release_date=doc_new.release_date or "UNKNOWN",
@@ -74,7 +81,11 @@ def render_tab_manual():
                 count_deleted=sum(1 for a in alignments if a.status=="DELETED"),
                 count_modified=sum(1 for a in alignments if a.status=="MODIFIED"),
                 count_unchanged=sum(1 for a in alignments if a.status=="UNCHANGED"),
-                overall_change_ratio=sum(1 for a in alignments if a.status in ["MODIFIED", "ADDED", "DELETED"]) / max(1, len(clauses_new)),
+                overall_change_ratio=overall_ratio,
+                total_clauses=total_count,
+                modified_count=mod_count,
+                avg_readability_delta=avg_read,
+                average_readability_delta=avg_read,
                 all_industry_tags=list(all_tags),
                 high_sig_numeric_count=sig_numeric,
                 risk_signals=sorted(all_signals, key=lambda x: x.severity, reverse=True),

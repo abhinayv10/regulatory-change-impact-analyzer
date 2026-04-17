@@ -28,6 +28,7 @@ class NumericChange:
     direction: Literal["TIGHTENING", "LOOSENING", "NEUTRAL"]
     signal_type: str
     significance: bool
+    clause_id: str = "unknown"
 
 @dataclass
 class DeadlineItem:

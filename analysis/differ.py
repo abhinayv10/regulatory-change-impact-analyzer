@@ -238,16 +238,35 @@ def process_alignment(alignment: ClauseAlignment, release_date: str = None):
                 if ov != nv:
                     delta = nv - ov
                     delta_pct = abs(delta / ov) * 100 if ov != 0 else 100.0
+                    
+                    eff_label = o_label if o_label != "Numeric Modification" else n_label
+                    label_lower = eff_label.lower()
+                    
+                    is_increase = nv > ov
+                    higher_is_tightening = ["provisioning", "capital", "margin", "risk weight", "net owned fund", "nof", "leverage"]
+                    lower_is_tightening = ["exposure", "limit", "ceiling", "threshold", "ratio", "floor"]
+                    
+                    if any(term in label_lower for term in higher_is_tightening):
+                        direction = "TIGHTENING" if is_increase else "LOOSENING"
+                        signal_type = f"THRESHOLD_{direction}"
+                    elif any(term in label_lower for term in lower_is_tightening):
+                        direction = "LOOSENING" if is_increase else "TIGHTENING"
+                        signal_type = f"THRESHOLD_{direction}"
+                    else:
+                        direction = "INCREASE" if is_increase else "DECREASE"
+                        signal_type = "THRESHOLD_MODIFICATION"
+
                     alignment.numeric_changes.append(NumericChange(
-                        label=o_label if o_label != "Numeric Modification" else n_label,
+                        label=eff_label,
                         old_value=o_raw,
                         new_value=n_raw,
                         unit=n_unit or o_unit,
                         delta=delta,
                         delta_pct=delta_pct,
-                        direction="NEUTRAL",
-                        signal_type="",
-                        significance=(delta_pct > 0.0) # Mark significant based on fingerprinter later, but keep it all
+                        direction=direction,
+                        signal_type=signal_type,
+                        significance=(delta_pct > 0.0), # Mark significant based on fingerprinter later, but keep it all
+                        clause_id=clause_id
                     ))
             except ValueError:
                 pass

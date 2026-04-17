@@ -20,20 +20,13 @@ def generate_key_changes_fallback(analytics: DocumentAnalytics):
     
     for nc in analytics.numeric_changes:
         if nc.significance:
-            subject = nc.label
-            implication = IMPLICATION_TEMPLATES.get(nc.signal_type, IMPLICATION_TEMPLATES["NEUTRAL"]).format(subject=subject, clause_id=getattr(nc, 'clause_id', 'unknown'))
+            subject = nc.label.title() if nc.label else "Requirement"
+            implication = IMPLICATION_TEMPLATES.get(nc.signal_type, IMPLICATION_TEMPLATES["NEUTRAL"]).format(subject=nc.label, clause_id=getattr(nc, 'clause_id', 'unknown'))
             
-            # Use 'UNKNOWN: unknown' as a fallback if heading is not present. But we actually should use heading if available. We will assume nc.clause_id holds heading, or we structure it generically
-            # We'll use the precise fallback format requested:
-            # {regulatory_subject}: {what_it_governs} changed from {old_value}{unit} to {new_value}{unit} ({direction}, {delta_pct:+.1f}%). {one_line_implication}.
-            if hasattr(nc, 'regulatory_subject'):
-                reg_subj = nc.regulatory_subject
-                governs = nc.what_it_governs
-            else:
-                reg_subj = "Clause update"
-                governs = subject
+            direction_indicator = f"+{nc.delta_pct:.1f}%" if nc.direction in ("TIGHTENING", "INCREASE") else f"-{nc.delta_pct:.1f}%"
+            # Some changes might not be percentages, but the requirement specifies formatting it as % delta, so we use delta_pct.
             
-            snt = f"{reg_subj}: {governs} changed from {nc.old_value}{nc.unit} to {nc.new_value}{nc.unit} ({nc.direction.lower()}, {nc.delta_pct:+.1f}%). {implication}"
+            snt = f"- {subject}: requirement changed from {nc.old_value}{nc.unit} to {nc.new_value}{nc.unit} ({direction_indicator}). {implication}"
             changes.append(snt)
 
     if not changes:

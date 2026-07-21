@@ -23,10 +23,12 @@ def generate_key_changes_fallback(analytics: DocumentAnalytics):
             subject = nc.label.title() if nc.label else "Requirement"
             implication = IMPLICATION_TEMPLATES.get(nc.signal_type, IMPLICATION_TEMPLATES["NEUTRAL"]).format(subject=nc.label, clause_id=getattr(nc, 'clause_id', 'unknown'))
             
-            direction_indicator = f"+{nc.delta_pct:.1f}%" if nc.direction in ("TIGHTENING", "INCREASE") else f"-{nc.delta_pct:.1f}%"
-            # Some changes might not be percentages, but the requirement specifies formatting it as % delta, so we use delta_pct.
-            
-            snt = f"- {subject}: requirement changed from {nc.old_value}{nc.unit} to {nc.new_value}{nc.unit} ({direction_indicator}). {implication}"
+            # Sign the delta by the actual numeric movement, not the direction
+            # label (a lowered exposure limit is TIGHTENING but moved down).
+            sign = "+" if getattr(nc, "delta", 0) >= 0 else "-"
+            direction_indicator = f"{sign}{nc.delta_pct:.1f}%"
+
+            snt = f"- {subject}: requirement changed from {nc.old_value} to {nc.new_value} ({direction_indicator}). {implication}"
             changes.append(snt)
 
     if not changes:
@@ -114,8 +116,8 @@ def generate_fallback_brief(analytics: DocumentAnalytics) -> str:
         lead = (
             f"RBI has updated the {source_name}, effective {analytics.earliest_deadline or 'immediately'}. "
             f"The most significant change is to {top_change.label}: "
-            f"the requirement moves from {top_change.old_value}{top_change.unit} to "
-            f"{top_change.new_value}{top_change.unit} "
+            f"the requirement moves from {top_change.old_value} to "
+            f"{top_change.new_value} "
             f"({direction_str}). "
             f"{analytics.modified_count} of {analytics.total_clauses} clauses were modified."
         )

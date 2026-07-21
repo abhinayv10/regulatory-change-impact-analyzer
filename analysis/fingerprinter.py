@@ -26,6 +26,11 @@ def assign_industry_tags(text: str) -> list[str]:
     return list(tags)
 
 def classify_numeric_change(change):
+    # The differ already applies label-aware direction logic (e.g. a lowered
+    # exposure *limit* is TIGHTENING, not LOOSENING). Only fill in a direction
+    # for changes it left generic — never overwrite a resolved one.
+    if change.direction in ("TIGHTENING", "LOOSENING"):
+        return
     # Heuristic based on units
     if change.unit in ["days", "months", "years"]:
         if change.delta < 0:

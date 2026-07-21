@@ -48,14 +48,13 @@ def parse_pdf(file_path: str) -> ParsedDocument:
         else:
             joined_text += line + " \n"
             
-    # Collapse whitespace runs to single space and standardize dashes
+    # Collapse whitespace runs to single space and normalize dashes.
+    # Map en/em dashes to a plain hyphen so identifiers (RBI/2024-25/078),
+    # date ranges and numeric ranges stay intact. Do NOT convert hyphens to
+    # em-dashes: that corrupts circular numbers, dates and hyphenated words.
     joined_text = re.sub(r'[ \t]+', ' ', joined_text)
-    joined_text = re.sub(r'[\u2013\u2014]', '-', joined_text)  # map en/em to standard
-    joined_text = joined_text.replace(' - ', ' \u2014 ').replace('- ', '\u2014 ').replace(' -', ' \u2014')
-    # wait, standardization to em-dash requested
-    joined_text = re.sub(r'--', '\u2014', joined_text)
-    joined_text = joined_text.replace('-', '\u2014')
-    
+    joined_text = re.sub(r'[\u2012\u2013\u2014\u2015]', '-', joined_text)  # figure/en/em/horizontal bar -> hyphen
+
     joined_text = ftfy.fix_text(joined_text)
     
     raw_title = extract_title(joined_text)

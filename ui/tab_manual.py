@@ -80,6 +80,10 @@ def render_tab_manual():
                     effective_date = f"{rd_match.group(0).strip()} (date of circular \u2014 consolidation effective immediately)"
 
             if not effective_date:
+                from analysis.differ import extract_document_effective_date
+                effective_date = extract_document_effective_date(doc_new.full_text, doc_new.release_date)
+
+            if not effective_date:
                 all_dlines = []
                 for a in alignments:
                     all_dlines.extend(a.deadlines)

@@ -18,6 +18,9 @@ monitor:
     - reporting
   demo_mode: false
 
+thresholds:
+  numeric_significance: 10.0   # min % drift for a numeric change to be flagged significant
+
 fuzzy_matching:
   threshold: 72
 

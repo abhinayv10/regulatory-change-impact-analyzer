@@ -2,14 +2,16 @@ import re
 from typing import List, Optional
 from analysis.models import Clause
 
-# 1., 1.1, 1.1.1, (a), (i), Roman numerals
+# Most specific patterns first so "3.1.1" is not consumed by the "3.1" rule.
+# The trailing dot after a number is optional: circulars write both "3.1 Foo"
+# and "3.1. Foo".
 CLAUSE_PATTERNS = [
-    (r'^\s*([IVXLCDM]+)\.\s+', 0),              # Roman numerals at start
-    (r'^\s*(\d+)\.\s+', 0),                     # 1. 
-    (r'^\s*(\d+\.\d+)\.\s*', 1),                # 1.1.
-    (r'^\s*(\d+\.\d+\.\d+)\.\s*', 2),           # 1.1.1.
-    (r'^\s*\(([a-z])\)\s+', 2),                 # (a)
-    (r'^\s*\(([ivxlcdm]+)\)\s+', 3),            # (i)
+    (r'^\s*(\d+\.\d+\.\d+)\.?\s+', 3),          # 1.1.1
+    (r'^\s*(\d+\.\d+)\.?\s+', 2),               # 1.1
+    (r'^\s*(\d+)\.\s+', 1),                      # 1.
+    (r'^\s*\(([a-z])\)\s+', 3),                 # (a)
+    (r'^\s*\(([ivxlcdm]+)\)\s+', 4),            # (i)
+    (r'^\s*([IVXLCDM]+)\.\s+', 1),              # Roman numerals I. II.
 ]
 
 def segment_text(text: str) -> List[Clause]:

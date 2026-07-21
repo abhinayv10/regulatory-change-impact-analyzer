@@ -12,6 +12,8 @@ The architecture emphasizes **deterministic analytics first**: a robust Python b
 
 It can run entirely via an API-free, offline **Rule-Based Fallback** engine if LLM instances are unavailable.
 
+<img width="2987" height="1592" alt="image" src="https://github.com/user-attachments/assets/f47a27cc-b070-473f-9e0c-8d3f16fe15e5" />
+
 ---
 
 ## Quick Start

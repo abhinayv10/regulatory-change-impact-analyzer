@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-10T12:42:43",
+ "seed": 0,
+ "variants_per_circular": 10,
+ "edits_per_variant": 4,
+ "threshold_grid": [
+  40,
+  50,
+  55,
+  60,
+  65,
+  70,
+  72,
+  75,
+  80,
+  85,
+  90
+ ],
+ "selection": "max change-detection F1 on dev, ties by alignment F1",
+ "dev_circulars": [
+  "sebi_b38100d95a",
+  "sebi_d47d94d176",
+  "sebi_887b4d0786",
+  "sebi_d2fd5e47c6",
+  "sebi_62ed981b35",
+  "sebi_fcb7c197ef",
+  "sebi_8faf15babe",
+  "sebi_8f00323f4d",
+  "sebi_584f10a031",
+  "sebi_50b4bcb23b",
+  "sebi_0963b6af0f",
+  "rbi_07f7114d9a",
+  "rbi_1f90848c4b",
+  "rbi_a1cca1bc97",
+  "rbi_16ae072a8b",
+  "rbi_089c6a3a46",
+  "rbi_4b077a5fb0",
+  "rbi_d9d6112b83"
+ ],
+ "test_circulars": [
+  "sebi_39ea3e7d4f",
+  "sebi_d548d081fe",
+  "sebi_3f9885c0e5",
+  "sebi_9ff28ea840",
+  "sebi_05b6daf904",
+  "sebi_86e7352fad",
+  "sebi_1935a4e8a7",
+  "sebi_52f817b2d8",
+  "sebi_c8c0d3d1d0",
+  "sebi_f40d4d1fc1",
+  "sebi_2301c1098a",
+  "sebi_053f2bee59",
+  "sebi_ad61cebda5"
+ ],
+ "dev_variants": 180,
+ "test_variants": 130,
+ "dev_planted_edits": {
+  "date": 108,
+  "added": 152,
+  "moved": 118,
+  "deleted": 131,
+  "wording": 93,
+  "number": 57
+ },
+ "test_planted_edits": {
+  "wording": 95,
+  "deleted": 105,
+  "moved": 98,
+  "date": 81,
+  "added": 95,
+  "number": 46
+ },
+ "chosen_thresholds": {
+  "difflib_baseline": null,
+  "greedy_fuzzy": 80,
+  "hungarian_fuzzy": 50,
+  "hungarian_tfidf": 40
+ },
+ "split_file": "benchmark/split_v2.json"
+}

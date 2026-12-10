@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-10T12:25:34",
+ "seed": 0,
+ "variants_per_circular": 10,
+ "edits_per_variant": 4,
+ "threshold_grid": [
+  40,
+  50,
+  55,
+  60,
+  65,
+  70,
+  72,
+  75,
+  80,
+  85,
+  90
+ ],
+ "selection": "max change-detection F1 on dev, ties by alignment F1",
+ "dev_circulars": [
+  "rbi_4b077a5fb0",
+  "rbi_16ae072a8b",
+  "rbi_07f7114d9a",
+  "rbi_1f90848c4b",
+  "sebi_8faf15babe",
+  "sebi_0963b6af0f",
+  "sebi_8f00323f4d",
+  "sebi_50b4bcb23b",
+  "sebi_584f10a031",
+  "sebi_887b4d0786",
+  "sebi_d47d94d176"
+ ],
+ "test_circulars": [
+  "rbi_a1cca1bc97",
+  "rbi_d9d6112b83",
+  "rbi_089c6a3a46",
+  "sebi_d2fd5e47c6",
+  "sebi_b38100d95a",
+  "sebi_62ed981b35",
+  "sebi_fcb7c197ef"
+ ],
+ "dev_variants": 110,
+ "test_variants": 70,
+ "dev_planted_edits": {
+  "number": 36,
+  "added": 89,
+  "deleted": 86,
+  "moved": 79,
+  "wording": 58,
+  "date": 62
+ },
+ "test_planted_edits": {
+  "number": 22,
+  "added": 63,
+  "date": 46,
+  "deleted": 45,
+  "wording": 34,
+  "moved": 39
+ },
+ "chosen_thresholds": {
+  "difflib_baseline": null,
+  "greedy_fuzzy": 80,
+  "hungarian_fuzzy": 50,
+  "hungarian_tfidf": 40
+ }
+}

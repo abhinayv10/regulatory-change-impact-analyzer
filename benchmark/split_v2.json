@@ -1,0 +1,39 @@
+{
+ "note": "v2 (10 Dec 2026, after the two bug fixes): dev = every circular seen in the first run; test = 13 SEBI circulars fetched afterwards and never used before.",
+ "dev": [
+  "rbi_07f7114d9a",
+  "rbi_089c6a3a46",
+  "rbi_16ae072a8b",
+  "rbi_1f90848c4b",
+  "rbi_4b077a5fb0",
+  "rbi_a1cca1bc97",
+  "rbi_d9d6112b83",
+  "sebi_0963b6af0f",
+  "sebi_24e9ba9866",
+  "sebi_50b4bcb23b",
+  "sebi_584f10a031",
+  "sebi_62ed981b35",
+  "sebi_887b4d0786",
+  "sebi_8f00323f4d",
+  "sebi_8faf15babe",
+  "sebi_b38100d95a",
+  "sebi_d2fd5e47c6",
+  "sebi_d47d94d176",
+  "sebi_fcb7c197ef"
+ ],
+ "test": [
+  "sebi_053f2bee59",
+  "sebi_05b6daf904",
+  "sebi_1935a4e8a7",
+  "sebi_2301c1098a",
+  "sebi_39ea3e7d4f",
+  "sebi_3f9885c0e5",
+  "sebi_52f817b2d8",
+  "sebi_86e7352fad",
+  "sebi_9ff28ea840",
+  "sebi_ad61cebda5",
+  "sebi_c8c0d3d1d0",
+  "sebi_d548d081fe",
+  "sebi_f40d4d1fc1"
+ ]
+}

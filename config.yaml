@@ -22,6 +22,7 @@ thresholds:
   numeric_significance: 10.0   # min % drift for a numeric change to be flagged significant
 
 fuzzy_matching:
+  method: greedy      # greedy | hungarian (tie on the planted-edit benchmark, see README)
   threshold: 72
 
 scoring:

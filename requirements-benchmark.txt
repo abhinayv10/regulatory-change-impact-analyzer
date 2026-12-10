@@ -1,0 +1,10 @@
+# Extra pinned packages for the planted-edit benchmark and tests
+# (install on top of requirements.txt)
+rapidfuzz==3.14.7
+pdfplumber==0.11.11
+scipy==1.18.1
+scikit-learn==1.10.0
+numpy==2.5.5
+requests==2.34.2
+beautifulsoup4==4.15.0
+pytest==9.2.0
